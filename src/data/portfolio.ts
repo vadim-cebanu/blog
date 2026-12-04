@@ -15,7 +15,7 @@ export const profile = {
   description:
     'I build web applications with Angular, React and Django, and I take care of the infrastructure they run on. My work goes from the user interface and REST APIs to Docker containers, CI/CD pipelines and hardened Linux servers. Security is part of every step, from the first line of code to deployment.',
   role: 'fullstack developer (angular · react · django) → devsecops engineer',
-  location: 'lower saxony, germany · open to uplengen area & remote',
+  location: 'lower saxony, germany · open to remote',
   domain: 'vadimcebanu.dev',
   availability: 'Available · start by arrangement',
 };
@@ -32,8 +32,8 @@ export const links = {
 // ---------- Impressum și Datenschutz ----------
 // Cele goale apar evidențiate în text. phone este opțional.
 export const legal = {
-  street: '', // ex: 'Musterstraße 1'
-  city: '', // ex: '26670 Uplengen'
+  street: 'Sonnentaustraße 21',
+  city: '26670 Uplengen',
   phone: '',
 };
 
