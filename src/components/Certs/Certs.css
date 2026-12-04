@@ -1,0 +1,16 @@
+/* Certificates */
+.certs-line { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cert { --c: var(--green); position: relative; padding: 44px 24px 0 0; }
+.cert::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; border-top: 2px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.cert::after { content: ''; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c); background: var(--c); box-shadow: 0 0 18px var(--c); }
+.cert.pending { --c: var(--amber); }
+.cert.pending::before { border-top-style: dashed; }
+.cert.pending::after { background: var(--bg); }
+.cert small { font-family: var(--mono); font-size: 16px; letter-spacing: 0.12em; color: var(--c); }
+.cert h3 { margin: 8px 0 0; font-family: var(--mono); font-size: 19px; }
+.cert p { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.cert a { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 16px; }
+
+/* butonul și fereastra cu certificatul */
+.cert-open { display: block; margin-top: 14px; min-height: 40px; padding: 0 16px; border: 1px solid var(--green); border-radius: 6px; background: none; color: var(--green); font-family: var(--mono); font-size: 16px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.cert-open:hover { background: var(--green); color: #000; }
