@@ -1,0 +1,6 @@
+.eyebrow { font-family: var(--mono); font-size: 16px; color: var(--cyan); }
+h2 { margin: 14px 0 56px; font-family: var(--mono); font-weight: 700; font-size: 44px; letter-spacing: -0.03em; }
+
+@media (max-width: 640px) {
+  h2 { font-size: 32px; }
+}
