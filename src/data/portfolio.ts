@@ -34,7 +34,7 @@ export const links = {
 export const legal = {
   street: 'Sonnentaustraße 21',
   city: '26670 Uplengen',
-  phone: '',
+  phone: '+49 173 4001025',
 };
 
 // ---------- Meniu ----------
