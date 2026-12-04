@@ -1,0 +1,27 @@
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; }
+/* linia de sub prima pagină: lată cât conținutul, ca la secțiunile de mai jos */
+.hero::after { content: ''; position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: calc(min(1200px, 100%) - 96px); height: 1px; background: var(--line); }
+.hero-inner { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 100px 48px 180px; box-sizing: border-box; }
+.hero h1 { margin: 0; font-family: var(--mono); font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.04em; }
+.hero-typed { margin-top: 24px; min-height: 44px; font-family: var(--mono); font-weight: 500; font-size: clamp(20px, 2.3vw, 32px); color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 65, 0.35); }
+.cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 4px; background: var(--green); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+.hero-lead { margin: 28px 0 0; max-width: 620px; font-size: 18px; line-height: 1.7; color: var(--muted); }
+.hero-inner { text-align: center; }
+.hero-description { max-width: 720px; margin: 20px auto 0; font-size: 16.5px; line-height: 1.8; color: #a9a9b3; }
+.hero-lead { margin-left: auto; margin-right: auto; }
+
+/* Hero: status + indicator de scroll, jos */
+.hero-status { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 20px; font-family: var(--mono); font-size: 16px; text-align: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(0, 255, 65, 0.3); }
+.hero-badge i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.6s steps(1) infinite; }
+.hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-size: 16px; letter-spacing: 0.2em; }
+.hero-scroll b { width: 1px; height: 40px; background: linear-gradient(var(--green), transparent); animation: scrollDrop 1.8s ease-in-out infinite; }
+@keyframes scrollDrop { 50% { transform: translateY(8px); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll b, .hero-badge i { animation: none; } }
+
+
+@media (max-width: 640px) {
+  .hero-inner { padding-left: 20px; padding-right: 20px; }
+  .hero::after { width: calc(100% - 40px); }
+}
