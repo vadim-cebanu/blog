@@ -1,0 +1,6 @@
+/* Impressum / Datenschutz */
+.viewer.legal { width: min(760px, 92vw); height: min(84vh, 820px); }
+.legal-text { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 28px 28px; font-size: 16px; line-height: 1.7; }
+.legal-text h3 { margin: 24px 0 6px; font-family: var(--mono); font-size: 16px; color: var(--green); }
+.legal-text p { margin: 0 0 10px; }
+.legal-text mark { padding: 1px 6px; border-radius: 4px; background: rgba(255, 170, 0, 0.2); color: var(--amber); }
