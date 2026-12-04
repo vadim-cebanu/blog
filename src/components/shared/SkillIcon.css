@@ -1,0 +1,23 @@
+/* iconițele și animațiile lor (folosite la Skills și Projects) */
+.skill-icon { height: 40px; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.skill-icon svg { overflow: visible; }
+/* logo-uri care au nevoie de ajustare pe fundal închis */
+.skill-icon .logo-djangorest { padding: 3px; border-radius: 6px; background: #fff; }
+.skill-icon .logo-nginx { width: 40px; height: 40px; }
+.skill-icon svg [class^='ic-'] { transform-box: view-box; transform-origin: 12px 12px; }
+.ic-spin { animation: icSpin 8s linear infinite; }
+.ic-float { animation: icFloat 2.4s ease-in-out infinite; }
+.ic-flip { animation: icFlip 5s ease-in-out infinite; }
+.ic-pulse { animation: icPulse 1.8s ease-in-out infinite; }
+.ic-draw { stroke-dasharray: 1; animation: icDraw 3s ease-in-out infinite; }
+.ic-beat { animation: icBeat 1.8s ease-in-out infinite; }
+.ic-wiggle { animation: icWiggle 2.4s ease-in-out infinite; }
+.ic-cursor { animation: blink 1s steps(1) infinite; }
+@keyframes icSpin { to { transform: rotate(360deg); } }
+@keyframes icFloat { 50% { transform: translateY(-2px); } }
+@keyframes icFlip { 0%, 60% { transform: rotate(0); } 80%, 100% { transform: rotate(180deg); } }
+@keyframes icPulse { 50% { transform: scale(0.5); opacity: 0.4; } }
+@keyframes icBeat { 50% { transform: scale(1.15); } }
+@keyframes icWiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes icDraw { 0% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .skill-icon *, .project-logos * { animation: none !important; } }
