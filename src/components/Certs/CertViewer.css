@@ -1,0 +1,17 @@
+/* fereastra deschisă peste pagină (certificate și impressum) */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer { width: min(1100px, 92vw, calc((90vh - 60px) * 1.414)); max-width: none; max-height: none; padding: 0; border: 1px solid rgba(0, 255, 65, 0.4); border-radius: 14px; overflow: hidden; background: #08080c; color: var(--text); box-shadow: 0 0 60px rgba(0, 255, 65, 0.2); animation: viewerIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); animation: fadeIn 0.45s both; }
+.viewer.closing { animation: viewerOut 0.3s ease-in both; }
+.viewer.closing::backdrop { animation: fadeIn 0.3s reverse both; }
+.viewer-bar { display: flex; align-items: center; gap: 18px; padding: 8px 10px 8px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 16px; }
+.viewer-bar span { margin-right: auto; }
+.viewer-bar button { width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 24px; cursor: pointer; }
+.viewer-bar button:hover { background: rgba(255, 255, 255, 0.08); }
+.viewer img { display: block; width: 100%; aspect-ratio: 842 / 596; border: 0; object-fit: contain; background: #fff; }
+/* se desface dintr-o linie, ca un ecran care pornește */
+@keyframes viewerIn { 0% { opacity: 0; transform: scale(0.6, 0.02); } 45% { opacity: 1; transform: scale(1, 0.02); } 100% { transform: none; } }
+@keyframes viewerOut { 55% { opacity: 1; transform: scale(1, 0.02); } 100% { opacity: 0; transform: scale(0.6, 0.02); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .viewer, .viewer.closing, .viewer::backdrop { animation-duration: 1ms; } }
