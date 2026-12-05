@@ -1,17 +1,17 @@
 // =============================================================
-//  TOATE INFORMAȚIILE DIN PORTOFOLIU SUNT AICI.
-//  Schimbă textul dintre ghilimele și salvează: pagina se
-//  actualizează singură. Un câmp lăsat gol ('') = nesetat.
+//  ALL PORTFOLIO INFORMATION IS HERE.
+//  Change the text between the quotes and save: the page
+//  updates by itself. A field left empty ('') = not set.
 // =============================================================
 
-// ---------- Date personale ----------
+// ---------- Personal data ----------
 const BASE = import.meta.env.BASE_URL;
 
 export const profile = {
   name: 'Vadim Cebanu',
   title: 'Fullstack Developer | DevSecOps Engineer',
   motto: 'Secure by default, shipped by design.',
-  // textul mai lung de pe prima pagină
+  // longer text on the first page
   description:
     'I build web applications with Angular, React and Django, and I take care of the infrastructure they run on. My work goes from the user interface and REST APIs to Docker containers, CI/CD pipelines and hardened Linux servers. Security is part of every step, from the first line of code to deployment.',
   role: 'fullstack developer (angular · react · django) → devsecops engineer',
@@ -20,25 +20,25 @@ export const profile = {
   availability: 'Available · start by arrangement',
 };
 
-// ---------- Contact și linkuri ----------
+// ---------- Contact and links ----------
 export const links = {
-  email: 'info@vadimcebanu.dev', // ex: 'nume@domeniu.de'
+  email: 'info@vadimcebanu.dev', // e.g. 'name@domain.de'
   phone: '+49 173 4001025',
   github: 'https://github.com/vadim-cebanu',
-  linkedin: 'https://www.linkedin.com/in/cebanu-vadim/', // ex: 'https://www.linkedin.com/in/nume'
-  cv: '', // pune PDF-ul în public/ și scrie BASE + 'cv.pdf'
+  linkedin: 'https://www.linkedin.com/in/cebanu-vadim/', // e.g. 'https://www.linkedin.com/in/name'
+  cv: '', // put the PDF in public/ and write BASE + 'cv.pdf'
 };
 
-// ---------- Impressum și Datenschutz ----------
-// Cele goale apar evidențiate în text. phone este opțional.
+// ---------- Impressum and Datenschutz ----------
+// Empty ones are highlighted in the text. phone is optional.
 export const legal = {
   street: 'Sonnentaustraße 21',
   city: '26670 Uplengen',
   phone: '+49 173 4001025',
 };
 
-// ---------- Meniu ----------
-// label = textul afișat (îl poți schimba); id = secțiunea din pagină (nu-l schimba)
+// ---------- Menu ----------
+// label = displayed text (you can change it); id = section on the page (do not change it)
 export const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'skills', label: 'Skills' },
@@ -47,8 +47,8 @@ export const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-// ---------- Skill-uri: nume + iconiță ----------
-// icon: alege una dintre variantele de mai jos
+// ---------- Skills: name + icon ----------
+// icon: pick one of the variants below
 export type IconName =
   | 'html' | 'css' | 'javascript' | 'typescript' | 'react' | 'angular' | 'sass' | 'tailwind'
   | 'python' | 'djangorest' | 'node' | 'postgresql' | 'firebase' | 'nginx' | 'docker' | 'kubernetes'
@@ -89,10 +89,10 @@ export const securitySkills: Skill[] = [
   { name: 'Linux / SSH', icon: 'linux' },
 ];
 
-// ---------- Proiecte ----------
-// screenshot: pune imaginea în public/ și scrie '/nume.png'
-// source: linkul repo-ului (gol = profilul tău GitHub)
-// demo:   linkul aplicației live (gol = butonul live_demo nu apare)
+// ---------- Projects ----------
+// screenshot: put the image in public/ and write '/name.png'
+// source: repo link (empty = your GitHub profile)
+// demo:   link to the live app (empty = the live_demo button is hidden)
 export const projects = [
   { name: 'V-Server Setup', url: 'github: portfolio/v-server', desc: 'Hardened Ubuntu server: SSH key-only access, NGINX, documented end to end.', tags: ['Linux', 'SSH', 'NGINX', 'Hardening'], screenshot: BASE + 'projects/v-server.svg', source: 'https://github.com/vadim-cebanu/portfolio/tree/main/docs/projects/v-server', demo: '' },
   { name: 'Conduit Container', url: 'github: conduit', desc: 'Angular + Django + Postgres stack, fully dockerized and reproducible.', tags: ['Angular', 'Django', 'Docker', 'Compose'], screenshot: BASE + 'projects/conduit.jpg', source: 'https://github.com/vadim-cebanu/conduit', demo: '' },
@@ -102,9 +102,9 @@ export const projects = [
   { name: 'Join', url: 'join.vadimcebanu.dev', desc: 'Kanban task manager with drag & drop and user login.', tags: ['JavaScript', 'Firebase'], screenshot: BASE + 'projects/join.jpg', source: 'https://github.com/vadim-cebanu/Join', demo: 'https://join.vadimcebanu.dev' },
 ];
 
-// ---------- Certificate ----------
-// file:      numele fișierului din src/assets/certs/ (fără extensie)
-// verifyUrl: linkul de verificare (gol = nu apare)
+// ---------- Certificates ----------
+// file:      file name in src/assets/certs/ (without extension)
+// verifyUrl: verification link (empty = not shown)
 export const certificates = [
   { name: 'Frontend Developer', file: 'frontend', issuer: 'Developer Akademie', verified: true, verifyUrl: '' },
   { name: 'Backend Developer', file: 'backend', issuer: 'Developer Akademie', verified: true, verifyUrl: '' },

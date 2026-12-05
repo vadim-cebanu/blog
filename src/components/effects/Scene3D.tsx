@@ -33,7 +33,7 @@ export default function Scene3D() {
         return new T.LineSegments(g, mat(color));
       };
 
-      // 1) Grafic Git – branchuri, merge și commituri
+      // 1) Git graph – branches, merges and commits
       const gitGraph = new T.Group();
       const lineMat = (c: number) => new T.LineBasicMaterial({ color: c });
       const nodeGeo = new T.SphereGeometry(0.18, 8, 8);
@@ -60,7 +60,7 @@ export default function Scene3D() {
         gitGraph.add(n);
       });
 
-      // 2) Terminal – fereastră de cod
+      // 2) Terminal – code window
       const terminal = new T.Group();
       terminal.add(edges(new T.BoxGeometry(7, 4, 0.2), cyan));
       terminal.add(poly([[-3.5, 1.5], [3.5, 1.5]], cyan));
@@ -83,7 +83,7 @@ export default function Scene3D() {
       code.scale.setScalar(0.9);
       terminal.add(code);
 
-      // 3) Bază de date – cilindri clasici stivuiți
+      // 3) Database – classic stacked cylinders
       const database = new T.Group();
       for (let i = 0; i < 3; i++) {
         const cyl = new T.Mesh(
@@ -101,7 +101,7 @@ export default function Scene3D() {
       botLid.position.y = -1.16;
       database.add(botLid);
 
-      // 4) Procesor / Chip – pini și nucleu
+      // 4) Processor / Chip – pins and core
       const cpu = new T.Group();
       cpu.add(new T.Mesh(new T.BoxGeometry(4.2, 4.2, 0.35), new T.MeshBasicMaterial({ color: cyan, wireframe: true })));
       cpu.add(new T.Mesh(new T.BoxGeometry(2.4, 2.4, 0.4), new T.MeshBasicMaterial({ color: green, wireframe: true })));
@@ -109,17 +109,17 @@ export default function Scene3D() {
       const pinMat = new T.MeshBasicMaterial({ color: amber });
       for (let i = 0; i < 9; i++) {
         const o = -1.8 + i * 0.45;
-        // sus
+        // top
         let p = new T.Mesh(pinGeo, pinMat); p.position.set(o, 2.1, 0.3); cpu.add(p);
-        // jos
+        // bottom
         p = new T.Mesh(pinGeo, pinMat); p.position.set(o, -2.1, 0.3); cpu.add(p);
-        // stânga
+        // left
         p = new T.Mesh(pinGeo, pinMat); p.position.set(-2.1, o, 0.3); cpu.add(p);
-        // dreapta
+        // right
         p = new T.Mesh(pinGeo, pinMat); p.position.set(2.1, o, 0.3); cpu.add(p);
       }
 
-      // 5) Bug – insectă stilizată pentru debugging
+      // 5) Bug – stylized insect for debugging
       const bug = new T.Group();
       const body = new T.Mesh(new T.SphereGeometry(1.3, 16, 12), new T.MeshBasicMaterial({ color: green, wireframe: true }));
       body.scale.y = 0.65;
@@ -166,7 +166,7 @@ export default function Scene3D() {
         });
       }
 
-      // 6) Cloud Upload – nor procedural cu săgeată în sus
+      // 6) Cloud Upload – procedural cloud with an up arrow
       const cloud = new T.Group();
       const puffGeo = new T.SphereGeometry(1.3, 12, 10);
       const puffMat = new T.MeshBasicMaterial({ color: cyan, wireframe: true, transparent: true, opacity: 0.9 });
@@ -188,7 +188,7 @@ export default function Scene3D() {
       upHead.position.y = -0.5;
       cloud.add(upHead);
 
-      // ---- plasare în scenă ----
+      // ---- placement in the scene ----
       const shapes: { m: THREE.Object3D; pos: number[]; spin: number }[] = [
         // { m: gitGraph, pos: [3.5, 0.5, -10], spin: 0.2 },
         // { m: terminal, pos: [-3.5, 0.5, -34], spin: 0 },
@@ -199,7 +199,7 @@ export default function Scene3D() {
       ];
       shapes.forEach(({ m, pos }) => { m.position.set(pos[0], pos[1], pos[2]); scene.add(m); });
 
-      // câmp de particule
+      // particle field
       const N = 1800;
       const arr = new Float32Array(N * 3);
       for (let i = 0; i < N; i++) {
@@ -212,15 +212,15 @@ export default function Scene3D() {
       const pts = new T.Points(pg, new T.PointsMaterial({ color: green, size: 0.08, transparent: true, opacity: 0.8 }));
       scene.add(pts);
 
-      // grilă la podea
+      // floor grid
       const grid = new T.GridHelper(200, 100, cyan, cyan);
       grid.position.set(0, -8, -60);
       (grid.material as THREE.Material).transparent = true;
       (grid.material as THREE.Material).opacity = 0.25;
       scene.add(grid);
 
-      // ---- etichete 3D cu numele secțiunilor ----
-      // id = id-ul elementului din pagină (<section id="skills">), label = textul afișat
+      // ---- 3D labels with the section names ----
+      // id = id of the element on the page (<section id="skills">), label = displayed text
       const SECTIONS = [
   { id: 'hero', label: '> home' },
   { id: 'skills', label: '> skills' },
@@ -233,10 +233,10 @@ export default function Scene3D() {
         line: THREE.LineBasicMaterial; cursor: THREE.Mesh; p: number; baseY: number;
       };
       const labels: Label[] = [];
-      // aceeași formulă ca în tick() -> unde e camera la un anumit progres
+      // same formula as in tick() -> where the camera is at a given progress
       const camAt = (p: number) => ({ x: Math.sin(p * 6) * 2, y: Math.cos(p * 4) * 1.2, z: 8 - p * 138 });
 
-      // eticheta stă la 9 unități în fața camerei exact când secțiunea ajunge sus în ecran
+      // the label sits 9 units in front of the camera exactly when the section reaches the top of the screen
       const placeLabels = () => {
         const max = document.documentElement.scrollHeight - innerHeight;
         labels.forEach((l) => {
@@ -245,8 +245,8 @@ export default function Scene3D() {
           const c = camAt(l.p);
           l.baseY = c.y + 1;
           l.group.position.set(c.x, l.baseY, c.z - 9);
-          l.group.rotation.z = l.p * 0.6; // compensează rotirea camerei, ca textul să pară drept
-          l.group.scale.setScalar(Math.min(1, camera.aspect * 0.9)); // mai mic pe mobil
+          l.group.rotation.z = l.p * 0.6; // compensates the camera rotation so the text looks straight
+          l.group.scale.setScalar(Math.min(1, camera.aspect * 0.9)); // smaller on mobile
         });
         labels.sort((a, b) => a.p - b.p);
       };
@@ -279,11 +279,11 @@ export default function Scene3D() {
         });
       });
 
-      // dacă se schimbă înălțimea paginii (imagini încărcate etc.), recalculează pozițiile
+      // if the page height changes (images loaded etc.), recalculate the positions
       const ro = new ResizeObserver(() => placeLabels());
       ro.observe(document.body);
 
-      // ---- evenimente & loop ----
+      // ---- events & loop ----
       const resize = () => {
         renderer.setSize(innerWidth, innerHeight, false);
         camera.aspect = innerWidth / innerHeight;
@@ -319,7 +319,7 @@ export default function Scene3D() {
         });
         pts.rotation.z = smooth * 0.5;
 
-        // secțiunea activă: textul se aprinde și cursorul clipește ca în terminal
+        // active section: the text lights up and the cursor blinks like in a terminal
         let active = -1;
         labels.forEach((l, i) => { if (smooth >= l.p - 0.03) active = i; });
         labels.forEach((l, i) => {

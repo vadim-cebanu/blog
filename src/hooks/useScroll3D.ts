@@ -2,19 +2,19 @@ import { useLayoutEffect } from 'react';
 
 type Variant = (p: number, k: number) => string;
 
-// p: -1 (iese în sus) … 0 (în cadru) … 1 (intră de jos). Doar transform + opacity => doar compositor, fără layout.
+// p: -1 (leaving at the top) … 0 (in frame) … 1 (entering from the bottom). Only transform + opacity => compositor only, no layout.
 const variants: Variant[] = [
   (p, k) => `perspective(1400px) rotateX(${p * -16 * k}deg) translateZ(${-Math.abs(p) * 220}px)`, // tilt
-  (p, k) => `perspective(1400px) rotateY(${p * 20 * k}deg) translateX(${p * 6}%) translateZ(${-Math.abs(p) * 160}px)`, // flip lateral
-  (p, k) => `perspective(1400px) scale(${1 - Math.abs(p) * 0.16}) rotateX(${p * 10 * k}deg) rotateZ(${p * -2.5 * k}deg)`, // zoom + înclinare
-  (p, k) => `perspective(1400px) rotateY(${p * -20 * k}deg) translateX(${p * -6}%) translateZ(${-Math.abs(p) * 160}px)`, // flip invers
+  (p, k) => `perspective(1400px) rotateY(${p * 20 * k}deg) translateX(${p * 6}%) translateZ(${-Math.abs(p) * 160}px)`, // side flip
+  (p, k) => `perspective(1400px) scale(${1 - Math.abs(p) * 0.16}) rotateX(${p * 10 * k}deg) rotateZ(${p * -2.5 * k}deg)`, // zoom + tilt
+  (p, k) => `perspective(1400px) rotateY(${p * -20 * k}deg) translateX(${p * -6}%) translateZ(${-Math.abs(p) * 160}px)`, // reverse flip
 ];
 
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 
 interface Item { el: HTMLElement; top: number; height: number; variant: Variant; hero: boolean; cur: number }
 
-// Animații 3D legate direct de poziția scroll-ului (progres continuu, nu declanșate în timp)
+// 3D animations tied directly to the scroll position (continuous progress, not time-triggered)
 export default function useScroll3D() {
   useLayoutEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -33,7 +33,7 @@ export default function useScroll3D() {
     const measure = () => {
       vh = innerHeight;
       k = innerWidth < 860 ? 0.6 : 1;
-      // măsurăm fără transform ca să avem poziția reală în document
+      // measure without transform to get the real position in the document
       items.forEach((it) => { it.el.style.transform = 'none'; });
       items.forEach((it) => {
         const r = it.el.getBoundingClientRect();
@@ -47,7 +47,7 @@ export default function useScroll3D() {
     const target = (it: Item) => {
       const top = it.top - scrollY;
       const bottom = top + it.height;
-      if (it.hero) return clamp(-scrollY / (vh * 0.9)) * 1; // doar iese
+      if (it.hero) return clamp(-scrollY / (vh * 0.9)) * 1; // only leaves
       if (top > vh * 0.35) return clamp((top - vh * 0.35) / (vh * 0.65));
       if (bottom < vh * 0.65) return clamp(-(vh * 0.65 - bottom) / (vh * 0.65));
       return 0;
@@ -60,7 +60,7 @@ export default function useScroll3D() {
         const goal = target(it);
         const visible = it.top - scrollY < vh * 1.5 && it.top + it.height - scrollY > -vh * 0.5;
         if (!visible && !Number.isNaN(it.cur) && it.cur === goal) continue;
-        // interpolare ușoară => mișcare fluidă chiar dacă scroll-ul sare
+        // smooth interpolation => fluid motion even if the scroll jumps
         const next = Number.isNaN(it.cur) ? goal : it.cur + (goal - it.cur) * 0.18;
         it.cur = Math.abs(goal - next) < 0.0005 ? goal : next;
         if (it.cur !== goal) busy = true;

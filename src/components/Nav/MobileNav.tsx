@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useState } from 'react';
 import { links, navItems, profile } from '../../data/portfolio';
 import './MobileNav.css';
 
-// meniul pentru ecrane înguste: bară sus și ecran plin cu tăietură diagonală
+// menu for narrow screens: top bar and full screen with a diagonal cut
 export default function MobileNav({ active }: { active: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -10,7 +10,7 @@ export default function MobileNav({ active }: { active: string }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    // dacă fereastra se lărgește cu meniul deschis, pagina nu trebuie să rămână blocată
+    // if the window widens with the menu open, the page must not stay locked
     const wide = matchMedia('(min-width: 861px)');
     const onWide = () => wide.matches && setOpen(false);
     addEventListener('keydown', onKey);
@@ -27,7 +27,7 @@ export default function MobileNav({ active }: { active: string }) {
     ['Email', links.email && `mailto:${links.email}`],
   ].filter(([, href]) => href);
 
-  // --i = ordinea, pentru întârzierea în cascadă
+  // --i = order, for the cascading delay
   const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
   return (

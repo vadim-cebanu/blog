@@ -5,7 +5,7 @@ export type CertFiles = { name: string; image: string };
 
 type Props = CertFiles & { onClose: () => void };
 
-// certificatul deschis peste pagină; se închide cu ×, Esc sau click în afară
+// the certificate opened over the page; closes with ×, Esc or a click outside
 export default function CertViewer({ name, image, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);

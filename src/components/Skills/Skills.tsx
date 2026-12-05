@@ -28,7 +28,7 @@ export default function Skills() {
         {rows.map((row, i) => (
           <div key={i} className={`skills-row ${row.color}`}>
             <div className={row.reverse ? 'skills-track reverse' : 'skills-track'}>
-              {/* A doua copie face bucla continuă */}
+              {/* The second copy makes the loop continuous */}
               {[0, 1].map((copy) => (
                 <div key={copy} className="skills-set" aria-hidden={copy === 1}>
                   {row.skills.map((s) => (

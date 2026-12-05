@@ -3,13 +3,13 @@ import { legal, links, profile } from '../../data/portfolio';
 import '../Certs/CertViewer.css';
 import './Legal.css';
 
-// textele se deschid la adresele /#impressum și /#datenschutz
+// the texts open at the addresses /#impressum and /#datenschutz
 const pages = ['impressum', 'datenschutz'] as const;
 type Page = (typeof pages)[number];
 
 const fromHash = () => pages.find((p) => location.hash === `#${p}`) ?? null;
 
-// un câmp necompletat apare evidențiat, ca să nu treacă neobservat
+// an unfilled field is highlighted so it does not go unnoticed
 const field = (value: string, label: string): ReactNode => value || <mark>[{label}]</mark>;
 
 function Address() {

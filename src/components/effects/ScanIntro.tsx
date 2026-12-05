@@ -4,10 +4,10 @@ import './ScanIntro.css';
 type Box = { x: number; y: number; w: number; h: number; delay: number };
 type Agent = { x: number; y: number; dx: number; dy: number; delay: number };
 
-// blocurile marcate de fascicul
+// blocks marked by the beam
 const targets = '.hero h1, .hero-typed, .hero-lead, .hero-description, .eyebrow, h2, .skills-row, .project, .cert';
 
-// poziția fără transform-uri CSS (elementele sunt încă „zburate” în afară de animația de scroll)
+// position without CSS transforms (elements are still “flown out” by the scroll animation)
 function layoutRect(el: HTMLElement) {
   let left = 0;
   let top = 0;
@@ -18,8 +18,8 @@ function layoutRect(el: HTMLElement) {
   return { left: left - window.scrollX, top: top - window.scrollY, width: el.offsetWidth, height: el.offsetHeight };
 }
 
-// Intro: un fascicul de scanare trece peste pagină, „agenți” luminoși se împrăștie și
-// încadrează blocurile vizibile. O singură dată pe sesiune.
+// Intro: a scanning beam passes over the page, glowing “agents” spread out and
+// frame the visible blocks. Once per session.
 export default function ScanIntro() {
   const [scene, setScene] = useState<{ boxes: Box[]; agents: Agent[] } | null>(null);
 
@@ -27,7 +27,7 @@ export default function ScanIntro() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try {
       if (sessionStorage.getItem('intro-seen')) return;
-    } catch { /* fără sessionStorage: rulează de fiecare dată */ }
+    } catch { /* no sessionStorage: runs every time */ }
 
     const vh = window.innerHeight;
     const vw = window.innerWidth;
@@ -39,7 +39,7 @@ export default function ScanIntro() {
         y: r.top - 6,
         w: r.width + 12,
         h: r.height + 12,
-        delay: 100 + (Math.max(0, r.top) / vh) * 1700, // exact când trece fasciculul
+        delay: 100 + (Math.max(0, r.top) / vh) * 1700, // exactly when the beam passes
       }));
 
     let seed = 7;
@@ -52,9 +52,9 @@ export default function ScanIntro() {
       delay: rnd() * 600,
     }));
     setScene({ boxes, agents });
-    // flag-ul se pune la final, ca StrictMode (dublu efect în dev) să nu anuleze intro-ul
+    // the flag is set at the end so StrictMode (double effect in dev) does not cancel the intro
     const t = setTimeout(() => {
-      try { sessionStorage.setItem('intro-seen', '1'); } catch { /* ignorat */ }
+      try { sessionStorage.setItem('intro-seen', '1'); } catch { /* ignored */ }
       setScene(null);
     }, 3200);
     return () => clearTimeout(t);

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import './MatrixRain.css';
 
-// comenzile care cad; adaugă-le pe ale tale în listă
+// the commands that fall; add your own to the list
 const COMMANDS = [
   'ls -la',
   'cd /var/www',
@@ -97,7 +97,7 @@ export default function MatrixRain() {
       ctx.fillStyle = '#00FF41';
       ctx.font = '14px JetBrains Mono, monospace';
       drops.forEach((y, i) => {
-        // literele vin în ordine, ca să se citească de sus în jos; fiecare coloană pornește din alt loc
+        // letters come in order so they read top to bottom; each column starts from a different place
         const n = (((Math.floor(y) + i * 97) % TEXT.length) + TEXT.length) % TEXT.length;
         ctx.fillText(TEXT[n], i * 16, y * 16);
         drops[i] = y * 16 > h && Math.random() > 0.975 ? 0 : y + 1;

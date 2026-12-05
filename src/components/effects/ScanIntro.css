@@ -1,4 +1,4 @@
-/* Intro: fascicul de scanare + „agenți” care parcurg pagina */
+/* Intro: scanning beam + “agents” that travel across the page */
 .scan-overlay { position: fixed; inset: 0; z-index: 90; pointer-events: none; animation: scan-out 0.6s ease-out 2.3s forwards; }
 @keyframes scan-out { to { opacity: 0; visibility: hidden; } }
 .scan-beam {

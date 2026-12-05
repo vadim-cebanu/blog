@@ -4,12 +4,12 @@ import CertViewer, { type CertFiles } from './CertViewer';
 import SectionHeading from '../shared/SectionHeading';
 import './Certs.css';
 
-// imaginile din src/assets/certs/ sunt găsite automat; PDF-urile nu se publică
+// images in src/assets/certs/ are found automatically; PDFs are not published
 const files = import.meta.glob<string>('../../assets/certs/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' });
 const find = (id: string) =>
   ['jpg', 'jpeg', 'png', 'webp'].map((ext) => files[`../../assets/certs/${id}.${ext}`]).find(Boolean);
 
-// cronologie orizontală; verified: false = punct gol și linie punctată
+// horizontal timeline; verified: false = empty dot and dotted line
 export default function Certs() {
   const [open, setOpen] = useState<CertFiles | null>(null);
 
@@ -29,7 +29,7 @@ export default function Certs() {
                   view certificate
                 </button>
               )}
-              {/* linkul apare doar când există o adresă */}
+              {/* the link appears only when there is an address */}
               {c.verifyUrl && <a href={c.verifyUrl}>verify ↗</a>}
             </li>
           );

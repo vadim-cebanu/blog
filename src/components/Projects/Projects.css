@@ -21,10 +21,10 @@
 .project-logos img { width: 34px; height: 34px; }
 .project-logos .logo-nginx { width: 52px; height: 52px; margin: -6px 0; }
 .project-logos .logo-ssh { filter: invert(1); }
-/* titlul e buton: pe ecrane mici deschide proiectul */
+/* the title is a button: on small screens it opens the project */
 .project-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 
-/* ecran îngust sau tactil: titluri mari, atingerea deschide detaliile și imaginea */
+/* narrow or touch screen: large titles, a tap opens the details and the image */
 @media not all and (min-width: 1000px) and (hover: hover) and (pointer: fine) {
   .projects-list { gap: 0; }
   .projects-list .project.project { display: flex; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); }
@@ -41,7 +41,7 @@
   .projects-list .project:not(.open) > :last-child > :not(h3, .project-num) { display: none; }
 }
 
-/* ecran lat cu mouse: titluri mari, detaliile se deschid sub nume, imaginea mare stă în dreapta */
+/* wide screen with mouse: large titles, details open under the name, the large image sits on the right */
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
   .projects-list { position: relative; gap: 0; }
   .projects-list .project.project { display: block; width: 44%; }
@@ -49,11 +49,11 @@
   .projects-list .project-num { display: none; }
   .projects-list .project h3 { font-size: 32px; line-height: 82px; color: var(--muted); transition: color 0.2s; }
   .projects-list .project p { margin: 0; }
-  /* aici deschide hover-ul; butonul rămâne doar pentru tastatură */
+  /* hover opens it here; the button remains for keyboard only */
   .projects-list .project-toggle { pointer-events: none; }
   .projects-list .project-links { margin-top: 12px; }
   .projects-list .project.project > .screenshot { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 52%; opacity: 0; transform: none; transition: opacity 0.35s; pointer-events: none; }
-  /* primul proiect e deschis cât timp mouse-ul nu e pe altul */
+  /* the first project is open as long as the mouse is not on another */
   .projects-list .project.project:is(:hover, :focus-within) > :last-child,
   .projects-list:not(:has(.project:is(:hover, :focus-within))) .project.project:first-child > :last-child { height: 290px; }
   .projects-list .project:is(:hover, :focus-within) h3,

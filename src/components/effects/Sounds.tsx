@@ -1,12 +1,12 @@
-// Sunete retro, generate în browser (fără fișiere audio).
+// Retro sounds, generated in the browser (no audio files).
 import { useEffect, useState } from 'react';
 import { navItems } from '../../data/portfolio';
 import './Sounds.css';
 
 type Kind = 'open' | 'close' | 'click' | 'section' | 'dot';
-// sunetele de secțiune (la scroll) și de pe punctele din meniu sunt mai tari
+// section sounds (on scroll) and menu dot sounds are louder
 const BOOST: Partial<Record<Kind, number>> = { section: 3, dot: 3 };
-// o notă: [frecvență (Hz), întârziere (s), durată (s)]
+// one note: [frequency (Hz), delay (s), duration (s)]
 type Note = [number, number, number];
 
 const VOLUME = 0.05;
@@ -38,7 +38,7 @@ function play(kind: Kind) {
   }
 }
 
-// ce sunet merită un click, după elementul apăsat
+// which sound a click deserves, based on the pressed element
 function kindOf(target: Element): Kind | null {
   if (target.closest('.sound-toggle')) return null;
   if (target.matches('dialog') || target.closest('.viewer-bar button')) return 'close';
@@ -60,7 +60,7 @@ export default function Sounds() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && document.querySelector('dialog[open], .mnav.open')) play('close');
     };
-    // secțiunea aflată la mijlocul ecranului (aceeași regulă ca în meniu)
+    // the section in the middle of the screen (same rule as in the menu)
     const current = () =>
       navItems.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= innerHeight / 2).at(-1)?.id;
     let section = current();
@@ -68,18 +68,18 @@ export default function Sounds() {
       const next = current();
       if (next === section) return;
       section = next;
-      // browserul permite sunet abia după un click sau o tastă
+      // the browser allows sound only after a click or a key press
       if (navigator.userActivation?.hasBeenActive ?? true) play('section');
     };
     addEventListener('scroll', onScroll, { passive: true });
-    // mouse-ul intră pe un punct din meniu, pe un certificat sau pe un link de la proiecte și contact
+    // the mouse enters a menu dot, a certificate or a link in projects and contact
     const onOver = (e: PointerEvent) => {
       const dot = (e.target as Element).closest('.dots-link, .cert, .project-link, .contact-item');
       if (!dot || dot.contains(e.relatedTarget as Node | null)) return;
       if (navigator.userActivation?.hasBeenActive ?? true) play('dot');
     };
     addEventListener('pointerover', onOver);
-    // faza de captură: citim starea dinainte ca React s-o schimbe
+    // capture phase: read the state before React changes it
     addEventListener('click', onClick, true);
     addEventListener('keydown', onKey, true);
     return () => {
