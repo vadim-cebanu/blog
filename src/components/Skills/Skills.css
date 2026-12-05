@@ -14,7 +14,7 @@
 .skill .skill-icon .logo-nginx { width: 40px; height: 40px; margin: -6px 0; }
 .skill:hover .ic-spin { animation-duration: 2s; }
 @keyframes skillsScroll { to { transform: translateX(-50%); } }
-/* fără animație: o singură copie, pe mai multe rânduri, ca să se vadă toate */
+/* no animation: a single copy, on several rows, so all are visible */
 @media (prefers-reduced-motion: reduce) {
   .skills-row { mask-image: none; }
   .skills-track { width: auto; animation: none; }

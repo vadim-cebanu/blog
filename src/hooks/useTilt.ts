@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-// Înclinare 3D + lumină sub cursor pe capturile de ecran. Ascultă pe .project (capturile
-// au pointer-events: none pe desktop) și scrie doar variabile CSS (--rx --ry --mx --my).
+// 3D tilt + light under the cursor on the screenshots. Listens on .project (the screenshots
+// have pointer-events: none on desktop) and only writes CSS variables (--rx --ry --mx --my).
 export default function useTilt(max = 6) {
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;

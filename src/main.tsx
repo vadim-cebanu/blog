@@ -7,7 +7,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/jetbrains-mono/800.css';
-// index.css înaintea componentelor, ca ele să poată suprascrie stilurile comune
+// index.css before the components, so they can override the shared styles
 import './index.css';
 import App from './App';
 

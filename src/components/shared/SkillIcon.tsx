@@ -20,9 +20,9 @@ import type { ReactNode } from 'react';
 import type { IconName } from '../../data/portfolio';
 import './SkillIcon.css';
 
-// Clasele "ic-*" sunt animate în SkillIcon.css
+// The "ic-*" classes are animated in SkillIcon.css
 
-// Logo-uri oficiale (pachetul devicon) + animația fiecăruia
+// Official logos (devicon package) + each one's animation
 const logos = {
   html: [html, 'ic-float'],
   css: [css, 'ic-float'],
@@ -44,7 +44,7 @@ const logos = {
   ssh: [ssh, 'ic-float'],
 };
 
-// Concepte fără logo oficial: desenate aici
+// Concepts without an official logo: drawn here
 const drawings: Record<Exclude<IconName, keyof typeof logos>, ReactNode> = {
   pentest: (
     <>

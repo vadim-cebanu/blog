@@ -4,13 +4,13 @@ import './TargetCursor.css';
 const CLICKABLE = 'a, button';
 const SIZE = 36;
 
-// cursor „țintă”: punct la mouse și patru colțuri care se prind pe linkuri și butoane
+// “target” cursor: a dot at the mouse and four corners that snap onto links and buttons
 export default function TargetCursor() {
   const dot = useRef<HTMLDivElement>(null);
   const frameBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // doar cu mouse; pe touch rămâne totul normal
+    // mouse only; on touch everything stays normal
     if (!matchMedia('(pointer: fine)').matches) return;
     const root = document.documentElement;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,18 +24,18 @@ export default function TargetCursor() {
     };
 
     const move = (e: PointerEvent) => {
-      // la prima mișcare ținta apare direct sub mouse, nu zboară din colț
+      // on the first move the target appears right under the mouse, it does not fly in from the corner
       if (x < 0) [fx, fy] = [e.clientX, e.clientY];
-      // cursorul normal dispare abia după prima mișcare, ca să nu rămână pagina fără niciunul
+      // the normal cursor disappears only after the first move, so the page is never left without one
       root.classList.add('has-cursor');
       x = e.clientX;
       y = e.clientY;
-      // punctul se mută imediat, fără să aștepte următorul cadru
+      // the dot moves immediately, without waiting for the next frame
       dot.current!.style.transform = `translate(${x}px, ${y}px)`;
       aim(e.target as Element);
     };
 
-    // la scroll fără mișcare, ținta nu trebuie să rămână prinsă de un link care a plecat
+    // when scrolling without movement, the target must not stay stuck to a link that moved away
     const scroll = () => aim(document.elementFromPoint(x, y));
 
     const click = () => {
@@ -49,7 +49,7 @@ export default function TargetCursor() {
 
     const step = (time: number) => {
       frame = requestAnimationFrame(step);
-      // aceeași viteză indiferent de câte cadre pe secundă reușește browserul
+      // same speed regardless of how many frames per second the browser manages
       const ease = calm ? 1 : 1 - Math.exp(-Math.max(0, time - last) / 40);
       last = time;
       let tx = x, ty = y, tw = SIZE, th = SIZE;
@@ -63,7 +63,7 @@ export default function TargetCursor() {
       fh += (th - fh) * ease;
       const box = frameBox.current!.style;
       box.transform = `translate(${fx}px, ${fy}px)`;
-      // dimensiunea se scrie doar când chiar se schimbă (altfel recalculează pagina degeaba)
+      // the size is written only when it actually changes (otherwise the page recalculates for nothing)
       if (Math.abs(tw - fw) > 0.5 || Math.abs(th - fh) > 0.5 || box.width !== `${tw}px`) {
         if (Math.abs(tw - fw) <= 0.5) fw = tw;
         if (Math.abs(th - fh) <= 0.5) fh = th;

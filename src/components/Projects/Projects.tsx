@@ -5,14 +5,14 @@ import SectionHeading from '../shared/SectionHeading';
 import SkillIcon from '../shared/SkillIcon';
 import './Projects.css';
 
-// logo-ul oficial al fiecărui tag (tagurile fără logo oficial nu se afișează)
+// official logo of each tag (tags without an official logo are not shown)
 const tagIcons: Record<string, IconName> = {
   Linux: 'linux', SSH: 'ssh', NGINX: 'nginx', Angular: 'angular', Django: 'djangorest', DRF: 'djangorest',
   Docker: 'docker', Compose: 'docker', PostgreSQL: 'postgresql', JavaScript: 'javascript', Firebase: 'firebase',
 };
 
 function ProjectLogos({ tags }: { tags: string[] }) {
-  // un singur logo, chiar dacă două taguri îl împart (Docker + Compose)
+  // a single logo, even if two tags share it (Docker + Compose)
   const logos = new Map<IconName, string>();
   for (const tag of tags) {
     const icon = tagIcons[tag];
@@ -35,9 +35,9 @@ const ArrowIcon = () => (
   </svg>
 );
 
-// rânduri mari, imaginea alternează stânga / dreapta
+// large rows, the image alternates left / right
 export default function Projects() {
-  // pe ecrane mici: proiectul deschis prin atingere (null = toate închise)
+  // on small screens: project opened by tap (null = all closed)
   const [open, setOpen] = useState<number | null>(0);
 
   return (

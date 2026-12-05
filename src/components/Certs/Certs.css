@@ -11,6 +11,6 @@
 .cert p { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
 .cert a { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 16px; }
 
-/* butonul și fereastra cu certificatul */
+/* the button and the certificate window */
 .cert-open { display: block; margin-top: 14px; min-height: 40px; padding: 0 16px; border: 1px solid var(--green); border-radius: 6px; background: none; color: var(--green); font-family: var(--mono); font-size: 16px; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .cert-open:hover { background: var(--green); color: #000; }

@@ -5,7 +5,7 @@ const targets = [
   '.eyebrow', 'h2', '.skills-row', '.project > *', '.cert', '.contact-body', 'footer',
 ].join(',');
 
-// Pune data-in pe elementele vizibile și îl scoate după ce ies complet din ecran
+// Sets data-in on visible elements and removes it once they leave the screen completely
 export default function useScrollAnimation() {
   useLayoutEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -13,7 +13,7 @@ export default function useScrollAnimation() {
       (entries) => entries.forEach((e) => e.isIntersecting && e.target.setAttribute('data-in', '')),
       { rootMargin: '0px 0px -6% 0px' },
     );
-    // prag separat pentru ieșire, ca elementele să nu pâlpâie la margine
+    // separate threshold for leaving, so elements do not flicker at the edge
     const leave = new IntersectionObserver(
       (entries) => entries.forEach((e) => !e.isIntersecting && e.target.removeAttribute('data-in')),
       { rootMargin: '40px 0px' },

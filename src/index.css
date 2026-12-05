@@ -1,4 +1,4 @@
-/* Stiluri comune. Fiecare componentă își are stilurile în fișierul .css de lângă ea. */
+/* Shared styles. Each component has its styles in the .css file next to it. */
 :root {
   --bg: #0a0a0f;
   --text: #e0e0e0;
@@ -26,11 +26,11 @@ a:hover { color: #7ff0ff; }
 
 @keyframes blink { 50% { opacity: 0; } }
 
-/* Reveal 3D la scroll (data-animate / data-in sunt puse de useScrollAnimation): blocul se ridică din adâncime și se așază */
+/* 3D reveal on scroll (data-animate / data-in are set by useScrollAnimation): the block rises from depth and settles */
 [data-animate][data-animate] { opacity: 0; transform-origin: 50% 100%; transition: opacity 0.9s cubic-bezier(0.16, 0.9, 0.25, 1), transform 1.1s cubic-bezier(0.16, 0.9, 0.25, 1), border-color 0.25s, box-shadow 0.25s; transition-delay: var(--delay), var(--delay), 0s, 0s; }
 [data-animate][data-animate][data-in] { opacity: 1; }
 [data-animate]:not([data-in]) { transform: perspective(1400px) translate3d(-50px, 80px, -180px) rotateX(32deg) rotateY(12deg); }
-/* elementele care vin din dreapta se răsucesc invers */
+/* elements coming from the right twist the other way */
 .skills-row:nth-child(even):not([data-in]),
 .cert:nth-child(even):not([data-in]),
 .hero-typed:not([data-in]),
@@ -38,7 +38,7 @@ a:hover { color: #7ff0ff; }
 .project:nth-child(odd) > :last-child:not([data-in]),
 .project:nth-child(even) > .screenshot:not([data-in]) { transform: perspective(1400px) translate3d(50px, 80px, -180px) rotateX(32deg) rotateY(-12deg); }
 
-/* Captură de ecran: înclinare 3D + lumină sub cursor (variabilele vin din useTilt) */
+/* Screenshot: 3D tilt + light under the cursor (the variables come from useTilt) */
 .screenshot { position: relative; }
 .screenshot::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 227, 253, 0.16), transparent 60%); }
 .project:hover .screenshot::after { opacity: 1; }

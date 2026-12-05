@@ -3,7 +3,7 @@ import { navItems } from '../../data/portfolio';
 import MobileNav from './MobileNav';
 import './Nav.css';
 
-// secțiunea aflată la mijlocul ecranului
+// the section in the middle of the screen
 function useActiveSection() {
   const [active, setActive] = useState(navItems[0].id);
 
@@ -11,7 +11,7 @@ function useActiveSection() {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       const passed = navItems.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= innerHeight / 2);
-      // la capătul paginii e activă ultima secțiune, chiar dacă e scurtă
+      // at the end of the page the last section is active, even if it is short
       setActive((scrollY >= max - 2 ? navItems[navItems.length - 1] : (passed.at(-1) ?? navItems[0])).id);
     };
     onScroll();
@@ -22,7 +22,7 @@ function useActiveSection() {
   return active;
 }
 
-// puncte pe marginea din dreapta
+// dots on the right edge
 export default function Nav() {
   const active = useActiveSection();
 

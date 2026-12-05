@@ -1,8 +1,8 @@
-/* Cursor „țintă” (src/components/TargetCursor.tsx) */
+/* “Target” cursor (src/components/TargetCursor.tsx) */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 .target-cursor { display: none; }
 .has-cursor .target-cursor { display: block; }
-/* ferestrele (certificate, impressum) stau deasupra: acolo revine cursorul normal */
+/* windows (certificates, impressum) sit on top: the normal cursor comes back there */
 html.has-cursor:has(dialog[open]), html.has-cursor:has(dialog[open]) * { cursor: auto !important; }
 html:has(dialog[open]) .target-cursor { display: none; }
 .cursor-dot, .cursor-frame { will-change: transform; position: fixed; top: 0; left: 0; z-index: 100; width: 0; height: 0; pointer-events: none; }
